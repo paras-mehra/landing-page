@@ -1,0 +1,3023 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='2' y='2' width='5' height='5' rx='1.2' fill='%236C63FF'/><rect x='9' y='2' width='5' height='5' rx='1.2' fill='%238B83FF' opacity='0.7'/><rect x='2' y='9' width='5' height='5' rx='1.2' fill='%238B83FF' opacity='0.7'/><rect x='9' y='9' width='5' height='5' rx='1.2' fill='%236C63FF'/></svg>"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============================================================
+   TOKENS
+   ============================================================ */
+      :root {
+        --brand: #7c6fff;
+        --brand-2: #a78bfa;
+        --brand-3: #c4b5fd;
+        --brand-dim: rgba(124, 111, 255, 0.18);
+        --brand-glow: rgba(124, 111, 255, 0.35);
+
+        /* DARK GLASS */
+        --bg: #05050f;
+        --bg2: #08081a;
+        --bg3: rgba(255, 255, 255, 0.04);
+        --glass: rgba(255, 255, 255, 0.05);
+        --glass-hover: rgba(255, 255, 255, 0.09);
+        --glass-border: rgba(255, 255, 255, 0.1);
+        --glass-shine: rgba(255, 255, 255, 0.06);
+        --border: rgba(255, 255, 255, 0.08);
+        --text: rgba(220, 220, 255, 0.88);
+        --text2: #ffffff;
+        --muted: rgba(180, 180, 220, 0.5);
+        --nav-bg: rgba(5, 5, 20, 0.55);
+        --card-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.55),
+          0 1px 0 rgba(255, 255, 255, 0.06) inset;
+        --glow-a: rgba(124, 111, 255, 0.22);
+        --glow-b: rgba(167, 139, 250, 0.12);
+        --glow-c: rgba(59, 130, 246, 0.1);
+        --stat-bg: rgba(10, 10, 30, 0.8);
+        --mob-bg: rgba(5, 5, 20, 0.96);
+        --toggle-bg: rgba(255, 255, 255, 0.07);
+        --toggle-color: #a89cff;
+        --footer-bg: rgba(3, 3, 12, 0.9);
+      }
+      [data-theme="light"] {
+        --brand: #6c63ff;
+        --brand-2: #8b5cf6;
+        --brand-3: #a78bfa;
+        --brand-dim: rgba(108, 99, 255, 0.12);
+        --brand-glow: rgba(108, 99, 255, 0.2);
+        --bg: #f6f6ff;
+        --bg2: #eeeefc;
+        --bg3: #ffffff;
+        --glass: rgba(255, 255, 255, 0.85);
+        --glass-hover: rgba(255, 255, 255, 0.95);
+        --glass-border: rgba(108, 99, 255, 0.15);
+        --glass-shine: rgba(255, 255, 255, 0.5);
+        --border: rgba(108, 99, 255, 0.13);
+        --text: #2a2a45;
+        --text2: #0d0d1c;
+        --muted: #72728a;
+        --nav-bg: rgba(246, 246, 255, 0.88);
+        --card-shadow: 0 4px 28px rgba(108, 99, 255, 0.08);
+        --glow-a: rgba(108, 99, 255, 0.07);
+        --glow-b: rgba(139, 92, 246, 0.05);
+        --glow-c: rgba(59, 130, 246, 0.05);
+        --stat-bg: rgba(255, 255, 255, 0.97);
+        --mob-bg: #f2f2ff;
+        --toggle-bg: rgba(108, 99, 255, 0.09);
+        --toggle-color: #6c63ff;
+        --footer-bg: #f0f0ff;
+      }
+
+      /* ============================================================
+   BASE
+   ============================================================ */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        transition:
+          background 0.4s,
+          color 0.4s;
+        min-height: 100vh;
+      }
+      [data-theme="dark"] body {
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 50% -10%,
+            rgba(124, 111, 255, 0.18) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 50% at 90% 80%,
+            rgba(59, 130, 246, 0.1) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 50% 40% at 10% 70%,
+            rgba(167, 139, 250, 0.09) 0%,
+            transparent 60%
+          ),
+          #05050f;
+        background-attachment: fixed;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Sora", sans-serif;
+      }
+      a {
+        text-decoration: none;
+      }
+
+      /* ============================================================
+   ANIMATED BACKGROUND ORBS (dark only)
+   ============================================================ */
+      .orb-wrap {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        animation: floatOrb 18s ease-in-out infinite;
+      }
+      .orb-1 {
+        width: 520px;
+        height: 520px;
+        background: radial-gradient(
+          circle,
+          rgba(124, 111, 255, 0.22),
+          transparent 70%
+        );
+        top: -120px;
+        left: -100px;
+        animation-duration: 20s;
+      }
+      .orb-2 {
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.15),
+          transparent 70%
+        );
+        bottom: -60px;
+        right: -80px;
+        animation-duration: 16s;
+        animation-delay: -6s;
+      }
+      .orb-3 {
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(
+          circle,
+          rgba(167, 139, 250, 0.14),
+          transparent 70%
+        );
+        top: 45%;
+        left: 55%;
+        animation-duration: 22s;
+        animation-delay: -11s;
+      }
+      @keyframes floatOrb {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(30px, -40px) scale(1.05);
+        }
+        66% {
+          transform: translate(-20px, 30px) scale(0.97);
+        }
+      }
+      [data-theme="light"] .orb-wrap {
+        display: none;
+      }
+
+      /* ============================================================
+   GLASS MIXIN UTILITY
+   ============================================================ */
+      .glass {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: var(--card-shadow);
+        position: relative;
+        overflow: hidden;
+      }
+      .glass::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          var(--glass-shine) 0%,
+          transparent 50%
+        );
+        pointer-events: none;
+        border-radius: inherit;
+      }
+      [data-theme="light"] .glass {
+        background: var(--glass);
+        box-shadow: var(--card-shadow);
+      }
+      [data-theme="light"] .glass::before {
+        display: none;
+      }
+
+      /* ============================================================
+   NAV
+   ============================================================ */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        height: 68px;
+        padding: 0 44px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--glass-border);
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
+        background: var(--nav-bg);
+        transition:
+          background 0.4s,
+          border-color 0.4s;
+      }
+      [data-theme="dark"] nav {
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.05),
+          0 4px 30px rgba(0, 0, 0, 0.4);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--text2);
+        flex-shrink: 0;
+      }
+      .logo-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 0 16px var(--brand-glow);
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+      }
+      .nav-links a {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.2s;
+        position: relative;
+        padding-bottom: 3px;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--brand), var(--brand-2));
+        border-radius: 2px;
+        transition: width 0.25s ease;
+      }
+      .nav-links a:hover {
+        color: var(--text2);
+      }
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+      .nav-links a.active {
+        color: var(--text2);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .theme-toggle {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--toggle-bg);
+        border: 1px solid var(--glass-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--toggle-color);
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.15s,
+          box-shadow 0.2s;
+      }
+      .theme-toggle:hover {
+        background: var(--brand-dim);
+        border-color: var(--brand-glow);
+        transform: scale(1.07);
+        box-shadow: 0 0 14px var(--brand-glow);
+      }
+      .theme-toggle svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* ============================================================
+   ICON VISIBILITY FIX:
+   - Dark mode  → show SUN icon (clicking will switch to light)
+   - Light mode → show MOON icon (clicking will switch to dark)
+   ============================================================ */
+
+      /* Default (dark mode): show sun, hide moon */
+      .icon-sun {
+        display: block !important;
+      }
+      .icon-moon {
+        display: none !important;
+      }
+
+      /* Light mode: hide sun, show moon */
+      [data-theme="light"] .icon-sun {
+        display: none !important;
+      }
+      [data-theme="light"] .icon-moon {
+        display: block !important;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        display: inline-block;
+        transition:
+          opacity 0.2s,
+          transform 0.15s,
+          box-shadow 0.2s;
+        box-shadow: 0 0 18px var(--brand-glow);
+      }
+      .btn-primary:hover {
+        opacity: 0.88;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 28px var(--brand-glow);
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        width: 38px;
+        height: 38px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        border: 1px solid var(--glass-border);
+        background: var(--toggle-bg);
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .hamburger:hover {
+        background: var(--brand-dim);
+        border-color: var(--brand-glow);
+      }
+      .hamburger span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--text2);
+        transition: all 0.3s ease;
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 68px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--mob-bg);
+        z-index: 190;
+        flex-direction: column;
+        padding: 28px;
+        border-top: 1px solid var(--glass-border);
+        overflow-y: auto;
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+      }
+      .mobile-menu.open {
+        display: flex;
+        animation: slideDown 0.25s ease;
+      }
+      .mobile-menu a.mob-link {
+        color: var(--text2);
+        font-size: 20px;
+        font-weight: 700;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--glass-border);
+        transition:
+          color 0.2s,
+          padding-left 0.2s;
+        display: block;
+      }
+      .mobile-menu a.mob-link:hover {
+        color: var(--brand);
+        padding-left: 8px;
+      }
+      .mob-btns {
+        margin-top: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .mob-btns .btn-primary {
+        text-align: center;
+        padding: 15px;
+        font-size: 15px;
+        border-radius: 12px;
+        display: block;
+      }
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ============================================================
+   HERO
+   ============================================================ */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 130px 44px 90px;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+      }
+      .hero-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: center;
+      }
+      .hero-left {
+        animation: fadeUp 0.85s ease forwards;
+      }
+
+      .trusted-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 100px;
+        padding: 7px 16px;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 28px;
+        font-weight: 500;
+      }
+      [data-theme="dark"] .trusted-badge {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 20px rgba(124, 111, 255, 0.1);
+      }
+      [data-theme="light"] .trusted-badge {
+        background: #fff;
+        border: 1px solid var(--border);
+        box-shadow: 0 2px 12px rgba(108, 99, 255, 0.08);
+      }
+      .trusted-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+        animation: pulse 2.2s infinite;
+      }
+      .av-mini {
+        display: flex;
+      }
+      .av-m {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        font-size: 9px;
+        font-weight: 700;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--bg);
+        margin-left: -6px;
+      }
+      .av-m:first-child {
+        margin-left: 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(36px, 5vw, 60px);
+        font-weight: 800;
+        line-height: 1.08;
+        margin-bottom: 22px;
+        color: var(--text2);
+        letter-spacing: -0.5px;
+      }
+      .hero h1 em {
+        font-style: normal;
+        background: linear-gradient(
+          135deg,
+          var(--brand) 0%,
+          var(--brand-2) 50%,
+          var(--brand-3) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      [data-theme="dark"] .hero h1 em {
+        text-shadow: none;
+        filter: drop-shadow(0 0 20px rgba(124, 111, 255, 0.4));
+      }
+      .hero-desc {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.8;
+        max-width: 430px;
+        margin-bottom: 36px;
+      }
+      .hero-btns {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 44px;
+        flex-wrap: wrap;
+      }
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--text2);
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .btn-outline:hover {
+        color: var(--brand);
+      }
+      .play-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--glass-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      [data-theme="dark"] .play-icon {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 12px rgba(124, 111, 255, 0.15);
+      }
+      [data-theme="light"] .play-icon {
+        background: #fff;
+      }
+
+      .badges {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .badge-item {
+        border-radius: 12px;
+        padding: 11px 16px;
+        transition: transform 0.2s;
+      }
+      [data-theme="dark"] .badge-item {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        box-shadow:
+          0 4px 16px rgba(0, 0, 0, 0.3),
+          0 1px 0 rgba(255, 255, 255, 0.06) inset;
+      }
+      [data-theme="light"] .badge-item {
+        background: #fff;
+        border: 1px solid var(--border);
+        box-shadow: 0 2px 12px rgba(108, 99, 255, 0.06);
+      }
+      .badge-item:hover {
+        transform: translateY(-2px);
+      }
+      .badge-item p {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text2);
+        margin-bottom: 2px;
+      }
+      .badge-item span {
+        font-size: 10px;
+        color: var(--muted);
+      }
+
+      /* Hero right card */
+      .hero-right {
+        position: relative;
+        animation: fadeUp 0.85s 0.18s ease both;
+        padding-bottom: 36px;
+      }
+      .hero-img {
+        width: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+      }
+      [data-theme="dark"] .hero-img {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.6),
+          0 0 40px rgba(124, 111, 255, 0.1),
+          0 1px 0 rgba(255, 255, 255, 0.08) inset;
+        backdrop-filter: blur(10px);
+      }
+      [data-theme="light"] .hero-img {
+        background: #fff;
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 40px rgba(108, 99, 255, 0.1);
+      }
+      .hero-img-inner {
+        width: 100%;
+        position: relative;
+        background: linear-gradient(
+          135deg,
+          rgba(124, 111, 255, 0.08) 0%,
+          rgba(59, 130, 246, 0.05) 100%
+        );
+      }
+      [data-theme="dark"] .hero-img-inner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.04) 0%,
+          transparent 60%
+        );
+      }
+      .case-pill {
+        position: absolute;
+        bottom: 14px;
+        right: 14px;
+        border-radius: 10px;
+        padding: 7px 14px;
+        backdrop-filter: blur(12px);
+        z-index: 2;
+      }
+      [data-theme="dark"] .case-pill {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      }
+      [data-theme="light"] .case-pill {
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(108, 99, 255, 0.12);
+      }
+      .case-pill span {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text2);
+      }
+
+      .hero-stat {
+        position: absolute;
+        bottom: -26px;
+        left: 20px;
+        border-radius: 18px;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        z-index: 10;
+      }
+      [data-theme="dark"] .hero-stat {
+        background: #0d0d28;
+        border: 1px solid rgba(124, 111, 255, 0.3);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.7),
+          0 0 24px rgba(124, 111, 255, 0.15),
+          0 1px 0 rgba(255, 255, 255, 0.1) inset;
+      }
+      [data-theme="light"] .hero-stat {
+        background: rgba(255, 255, 255, 0.97);
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 32px rgba(108, 99, 255, 0.1);
+      }
+      .stat-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #22c55e;
+        flex-shrink: 0;
+        animation: pulse 2s infinite;
+      }
+      .stat-text p {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text2);
+      }
+      .stat-text span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+        }
+      }
+
+      /* ============================================================
+   MARQUEE
+   ============================================================ */
+      .marquee-section {
+        padding: 26px 0;
+        border-top: 1px solid var(--glass-border);
+        border-bottom: 1px solid var(--glass-border);
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+      }
+      [data-theme="dark"] .marquee-section {
+        background: rgba(255, 255, 255, 0.02);
+        backdrop-filter: blur(10px);
+      }
+      [data-theme="light"] .marquee-section {
+        background: var(--bg2);
+      }
+      .marquee-track {
+        display: flex;
+        gap: 52px;
+        animation: marquee 22s linear infinite;
+        white-space: nowrap;
+        width: max-content;
+      }
+      .marquee-track span {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+        letter-spacing: 0.4px;
+      }
+      .m-dot {
+        background: none !important;
+        color: var(--brand) !important;
+        font-size: 18px;
+        line-height: 1;
+      }
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ============================================================
+   SHARED SECTION
+   ============================================================ */
+      .section {
+        padding: 110px 44px;
+        position: relative;
+        z-index: 1;
+      }
+      .section-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .section-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--brand);
+        margin-bottom: 14px;
+        text-align: center;
+      }
+      .section-title {
+        font-size: clamp(26px, 4vw, 46px);
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 14px;
+        color: var(--text2);
+        letter-spacing: -0.3px;
+      }
+      .section-sub {
+        color: var(--muted);
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.8;
+        max-width: 460px;
+        margin: 0 auto 64px;
+      }
+
+      /* ============================================================
+   SERVICES
+   ============================================================ */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .service-card {
+        border-radius: 20px;
+        padding: 36px;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s,
+          border-color 0.3s;
+        cursor: default;
+      }
+      [data-theme="dark"] .service-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.4),
+          0 1px 0 rgba(255, 255, 255, 0.07) inset;
+        position: relative;
+        overflow: hidden;
+      }
+      [data-theme="dark"] .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.15),
+          transparent
+        );
+      }
+      [data-theme="light"] .service-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 24px rgba(108, 99, 255, 0.07);
+      }
+      .service-card:hover {
+        transform: translateY(-6px);
+      }
+      [data-theme="dark"] .service-card:hover {
+        border-color: rgba(124, 111, 255, 0.35);
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.5),
+          0 0 30px rgba(124, 111, 255, 0.12),
+          0 1px 0 rgba(255, 255, 255, 0.1) inset;
+      }
+      [data-theme="light"] .service-card:hover {
+        border-color: rgba(108, 99, 255, 0.25);
+        box-shadow: 0 12px 40px rgba(108, 99, 255, 0.12);
+      }
+      .service-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        position: relative;
+      }
+      [data-theme="dark"] .service-icon {
+        background: rgba(124, 111, 255, 0.15);
+        border: 1px solid rgba(124, 111, 255, 0.25);
+        box-shadow: 0 0 20px rgba(124, 111, 255, 0.2);
+      }
+      [data-theme="light"] .service-icon {
+        background: rgba(108, 99, 255, 0.1);
+        border: 1px solid rgba(108, 99, 255, 0.15);
+      }
+      .service-card h3 {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--text2);
+      }
+      .service-card p {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      /* ============================================================
+   PRICING
+   ============================================================ */
+      .pricing-section {
+        padding: 110px 44px;
+        position: relative;
+        z-index: 1;
+      }
+      [data-theme="dark"] .pricing-section {
+        background: rgba(255, 255, 255, 0.015);
+        backdrop-filter: blur(2px);
+      }
+      [data-theme="light"] .pricing-section {
+        background: var(--bg2);
+      }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        max-width: 1020px;
+        margin: 0 auto;
+        padding-top: 20px;
+      }
+      .pricing-card {
+        border-radius: 20px;
+        padding: 36px;
+        position: relative;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        overflow: visible;
+      }
+      [data-theme="dark"] .pricing-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.45),
+          0 1px 0 rgba(255, 255, 255, 0.07) inset;
+      }
+      [data-theme="dark"] .pricing-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.14),
+          transparent
+        );
+        border-radius: 20px 20px 0 0;
+      }
+      [data-theme="light"] .pricing-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 24px rgba(108, 99, 255, 0.07);
+      }
+      .pricing-card:hover {
+        transform: translateY(-6px);
+      }
+      [data-theme="dark"] .pricing-card:hover {
+        box-shadow:
+          0 24px 55px rgba(0, 0, 0, 0.55),
+          0 0 30px rgba(124, 111, 255, 0.1),
+          0 1px 0 rgba(255, 255, 255, 0.1) inset;
+      }
+      [data-theme="light"] .pricing-card:hover {
+        box-shadow: 0 12px 40px rgba(108, 99, 255, 0.12);
+      }
+      [data-theme="dark"] .pricing-card.popular {
+        border-color: rgba(124, 111, 255, 0.5);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.45),
+          0 0 50px rgba(124, 111, 255, 0.18),
+          0 1px 0 rgba(255, 255, 255, 0.12) inset;
+        background: rgba(124, 111, 255, 0.09);
+        transform: translateY(-8px);
+      }
+      [data-theme="dark"] .pricing-card.popular:hover {
+        transform: translateY(-14px);
+      }
+      [data-theme="light"] .pricing-card.popular {
+        border-color: var(--brand);
+        transform: translateY(-8px);
+      }
+      [data-theme="light"] .pricing-card.popular:hover {
+        transform: translateY(-14px);
+      }
+      .popular-badge {
+        position: absolute;
+        top: -16px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 20px;
+        border-radius: 100px;
+        white-space: nowrap;
+        box-shadow:
+          0 4px 20px var(--brand-glow),
+          0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+        letter-spacing: 0.3px;
+        z-index: 10;
+      }
+      .plan-name {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+      .plan-price {
+        font-family: "Sora", sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        color: var(--text2);
+        line-height: 1;
+      }
+      [data-theme="dark"] .pricing-card.popular .plan-price {
+        background: linear-gradient(135deg, #fff, var(--brand-3));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .plan-cycle {
+        font-size: 13px;
+        color: var(--muted);
+        display: block;
+        margin: 6px 0 14px;
+      }
+      .plan-desc {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 22px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--glass-border);
+      }
+      .plan-features {
+        list-style: none;
+        margin-bottom: 28px;
+      }
+      .plan-features li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 13px;
+        line-height: 1.5;
+      }
+      .check {
+        color: var(--brand);
+        font-weight: 800;
+        font-size: 13px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .btn-plan {
+        width: 100%;
+        padding: 13px;
+        border-radius: 11px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        transition: all 0.2s;
+      }
+      [data-theme="dark"] .btn-plan {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text2);
+        backdrop-filter: blur(8px);
+      }
+      [data-theme="dark"] .btn-plan:hover {
+        background: rgba(124, 111, 255, 0.15);
+        border-color: rgba(124, 111, 255, 0.4);
+        box-shadow: 0 0 20px rgba(124, 111, 255, 0.15);
+      }
+      [data-theme="light"] .btn-plan {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text2);
+      }
+      [data-theme="light"] .btn-plan:hover {
+        border-color: var(--brand);
+        background: var(--brand-dim);
+      }
+      .btn-plan.filled {
+        background: linear-gradient(
+          135deg,
+          var(--brand),
+          var(--brand-2)
+        ) !important;
+        border-color: transparent !important;
+        color: #fff !important;
+        box-shadow: 0 4px 20px var(--brand-glow) !important;
+      }
+      .btn-plan.filled:hover {
+        opacity: 0.88;
+        box-shadow: 0 6px 28px var(--brand-glow) !important;
+        transform: translateY(-1px);
+      }
+
+      /* ============================================================
+   FAQ
+   ============================================================ */
+      .faq-list {
+        max-width: 660px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        border-radius: 16px;
+        margin-bottom: 12px;
+        overflow: hidden;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      [data-theme="dark"] .faq-item {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow:
+          0 4px 16px rgba(0, 0, 0, 0.3),
+          0 1px 0 rgba(255, 255, 255, 0.06) inset;
+      }
+      [data-theme="light"] .faq-item {
+        background: #fff;
+        border: 1px solid var(--border);
+        box-shadow: 0 2px 16px rgba(108, 99, 255, 0.06);
+      }
+      [data-theme="dark"] .faq-item.open {
+        border-color: rgba(124, 111, 255, 0.35);
+        box-shadow:
+          0 8px 28px rgba(0, 0, 0, 0.4),
+          0 0 20px rgba(124, 111, 255, 0.1),
+          0 1px 0 rgba(255, 255, 255, 0.08) inset;
+      }
+      [data-theme="light"] .faq-item.open {
+        border-color: rgba(108, 99, 255, 0.3);
+      }
+      .faq-question {
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text2);
+        transition: background 0.2s;
+        user-select: none;
+      }
+      [data-theme="dark"] .faq-question:hover {
+        background: rgba(124, 111, 255, 0.07);
+      }
+      [data-theme="light"] .faq-question:hover {
+        background: rgba(108, 99, 255, 0.04);
+      }
+      .faq-chevron {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 300;
+        line-height: 1;
+        color: var(--muted);
+        transition:
+          color 0.2s,
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+      [data-theme="dark"] .faq-chevron {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      [data-theme="light"] .faq-chevron {
+        background: rgba(108, 99, 255, 0.06);
+        border: 1px solid rgba(108, 99, 255, 0.12);
+      }
+      .faq-item.open .faq-chevron {
+        color: var(--brand);
+        background: rgba(124, 111, 255, 0.15);
+        border-color: rgba(124, 111, 255, 0.3);
+        box-shadow: 0 0 12px rgba(124, 111, 255, 0.2);
+      }
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+      }
+      .faq-answer-inner {
+        padding: 0 24px 20px;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+      .faq-item.open .faq-answer {
+        max-height: 200px;
+      }
+
+      /* ============================================================
+   CTA
+   ============================================================ */
+      .cta-section {
+        padding: 60px 44px 110px;
+        position: relative;
+        z-index: 1;
+      }
+      .cta-box {
+        max-width: 820px;
+        margin: 0 auto;
+        border-radius: 28px;
+        padding: 84px 52px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      [data-theme="dark"] .cta-box {
+        background: rgba(124, 111, 255, 0.08);
+        border: 1px solid rgba(124, 111, 255, 0.25);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.5),
+          0 0 60px rgba(124, 111, 255, 0.12),
+          0 1px 0 rgba(255, 255, 255, 0.1) inset;
+      }
+      [data-theme="dark"] .cta-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+      }
+      [data-theme="dark"] .cta-box::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 60% 50% at 50% -10%,
+          rgba(124, 111, 255, 0.18),
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      [data-theme="light"] .cta-box {
+        background: linear-gradient(
+          135deg,
+          rgba(108, 99, 255, 0.08),
+          rgba(139, 92, 246, 0.05)
+        );
+        border: 1px solid rgba(108, 99, 255, 0.2);
+        box-shadow: 0 8px 40px rgba(108, 99, 255, 0.1);
+      }
+      .cta-box h2 {
+        font-size: clamp(26px, 4vw, 46px);
+        font-weight: 700;
+        margin-bottom: 16px;
+        position: relative;
+        color: var(--text2);
+        letter-spacing: -0.3px;
+        z-index: 1;
+      }
+      .cta-box p {
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 460px;
+        margin: 0 auto 38px;
+        position: relative;
+        line-height: 1.8;
+        z-index: 1;
+      }
+      .btn-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        color: #fff;
+        padding: 16px 36px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        font-family: "Inter", sans-serif;
+        position: relative;
+        z-index: 1;
+        transition:
+          opacity 0.2s,
+          transform 0.2s,
+          box-shadow 0.2s;
+        box-shadow: 0 4px 24px var(--brand-glow);
+      }
+      .btn-cta:hover {
+        opacity: 0.88;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 36px var(--brand-glow);
+      }
+
+      /* ============================================================
+   FOOTER
+   ============================================================ */
+      footer {
+        position: relative;
+        z-index: 1;
+        border-top: 1px solid var(--glass-border);
+        padding: 68px 44px 36px;
+      }
+      [data-theme="dark"] footer {
+        background: rgba(3, 3, 14, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      [data-theme="light"] footer {
+        background: var(--footer-bg);
+      }
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 56px;
+        margin-bottom: 52px;
+      }
+      .footer-brand-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-top: 16px;
+        max-width: 280px;
+      }
+      .footer-col h5 {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text2);
+        margin-bottom: 18px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .footer-col a {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 12px;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--brand);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--glass-border);
+        padding-top: 28px;
+        text-align: center;
+      }
+      .footer-bottom p {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* ============================================================
+   ANIMATIONS & REVEALS
+   ============================================================ */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(32px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ============================================================
+   RESPONSIVE
+   ============================================================ */
+      @media (max-width: 1024px) {
+        .services-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+          gap: 40px;
+        }
+      }
+      @media (max-width: 768px) {
+        nav {
+          padding: 0 18px;
+        }
+        .nav-links {
+          display: none !important;
+        }
+        .btn-primary:not(.mob-btns .btn-primary) {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero {
+          padding: 110px 18px 70px;
+        }
+        .hero-content {
+          grid-template-columns: 1fr;
+          gap: 44px;
+        }
+        .section {
+          padding: 72px 18px;
+        }
+        .pricing-section {
+          padding: 72px 18px;
+        }
+        .cta-section {
+          padding: 40px 18px 80px;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .pricing-grid {
+          grid-template-columns: 1fr;
+          padding-top: 8px;
+        }
+        .pricing-card {
+          margin-top: 20px;
+        }
+        .pricing-card.popular {
+          transform: none;
+          margin-top: 28px;
+        }
+        .pricing-card.popular:hover {
+          transform: translateY(-5px);
+        }
+        [data-theme="light"] .pricing-card.popular {
+          transform: none;
+        }
+        [data-theme="light"] .pricing-card.popular:hover {
+          transform: translateY(-5px);
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+        .cta-box {
+          padding: 52px 24px;
+        }
+        .badges {
+          flex-direction: column;
+        }
+        .hero-btns {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 480px) {
+        .footer-top {
+          grid-template-columns: 1fr;
+        }
+        .hero h1 {
+          font-size: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating background orbs (dark mode) -->
+    <div class="orb-wrap">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- ============================================================
+     NAV
+============================================================ -->
+    <nav>
+      <a href="#hero" class="logo">
+        <div class="logo-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="5" height="5" rx="1.2" fill="white" />
+            <rect
+              x="9"
+              y="2"
+              width="5"
+              height="5"
+              rx="1.2"
+              fill="white"
+              opacity="0.6"
+            />
+            <rect
+              x="2"
+              y="9"
+              width="5"
+              height="5"
+              rx="1.2"
+              fill="white"
+              opacity="0.6"
+            />
+            <rect x="9" y="9" width="5" height="5" rx="1.2" fill="white" />
+          </svg>
+        </div>
+        Pixel.io
+      </a>
+
+      <div class="nav-links" id="desktopNav">
+        <a href="#hero" class="nav-link">Home</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </div>
+
+      <div class="nav-right">
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          title="Toggle theme"
+          aria-label="Toggle theme"
+        >
+          <!-- SUN icon: shown in dark mode (click to go light) -->
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <!-- MOON icon: shown in light mode (click to go dark) -->
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+        </button>
+        <a href="#" class="btn-primary">Get Started</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#hero" class="mob-link" onclick="closeMob()">Home</a>
+      <a href="#services" class="mob-link" onclick="closeMob()">Services</a>
+      <a href="#pricing" class="mob-link" onclick="closeMob()">Pricing</a>
+      <a href="#faq" class="mob-link" onclick="closeMob()">FAQ</a>
+      <div class="mob-btns">
+        <a href="#" class="btn-primary" onclick="closeMob()">Get Started</a>
+      </div>
+    </div>
+
+    <!-- ============================================================
+     HERO
+============================================================ -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <div class="hero-left">
+          <div class="trusted-badge">
+            <div class="av-mini">
+              <div
+                class="av-m"
+                style="background: linear-gradient(135deg, #7c6fff, #a78bfa)"
+              >
+                A
+              </div>
+              <div
+                class="av-m"
+                style="background: linear-gradient(135deg, #8b5cf6, #6c63ff)"
+              >
+                B
+              </div>
+              <div
+                class="av-m"
+                style="background: linear-gradient(135deg, #3b82f6, #8b5cf6)"
+              >
+                C
+              </div>
+            </div>
+            <div class="trusted-dot"></div>
+            Trusted by brands &amp; founders worldwide
+          </div>
+
+          <h1>
+            We design &amp; build<br /><em
+              >high-impact digital<br />experiences</em
+            >
+          </h1>
+
+          <p class="hero-desc">
+            A creative digital agency helping startups and businesses grow
+            through thoughtful design, scalable development and
+            performance-driven strategy.
+          </p>
+
+          <div class="hero-btns">
+            <a href="#services" class="btn-primary"
+              >Start your project &nbsp;→</a
+            >
+            <a href="#" class="btn-outline">
+              <div class="play-icon">
+                <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+                  <path d="M1 1.5L9 6L1 10.5V1.5Z" fill="currentColor" />
+                </svg>
+              </div>
+              View our work
+            </a>
+          </div>
+
+          <div class="badges">
+            <div class="badge-item">
+              <p>⚡ Strategy-led execution</p>
+              <span>Focused on growth &amp; results</span>
+            </div>
+            <div class="badge-item">
+              <p>🎯 Full-service delivery</p>
+              <span>Design, dev &amp; marketing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-img">
+            <div class="hero-img-inner">
+              <!-- Premium Website Template Mockup -->
+              <svg
+                viewBox="0 0 520 390"
+                xmlns="http://www.w3.org/2000/svg"
+                style="width: 100%; height: 100%; display: block"
+              >
+                <defs>
+                  <linearGradient
+                    id="bgGrad"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop
+                      offset="0%"
+                      style="stop-color: #0d0d20; stop-opacity: 1"
+                    />
+                    <stop
+                      offset="100%"
+                      style="stop-color: #12082a; stop-opacity: 1"
+                    />
+                  </linearGradient>
+                  <linearGradient
+                    id="heroGrad"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop
+                      offset="0%"
+                      style="stop-color: #7c6fff; stop-opacity: 0.9"
+                    />
+                    <stop
+                      offset="100%"
+                      style="stop-color: #a78bfa; stop-opacity: 0.9"
+                    />
+                  </linearGradient>
+                  <linearGradient
+                    id="btnGrad"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" style="stop-color: #7c6fff" />
+                    <stop offset="100%" style="stop-color: #a78bfa" />
+                  </linearGradient>
+                  <linearGradient
+                    id="imgGrad"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop
+                      offset="0%"
+                      style="stop-color: #7c6fff; stop-opacity: 0.3"
+                    />
+                    <stop
+                      offset="100%"
+                      style="stop-color: #3b82f6; stop-opacity: 0.2"
+                    />
+                  </linearGradient>
+                  <filter id="glow">
+                    <feGaussianBlur stdDeviation="3" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <filter id="softglow">
+                    <feGaussianBlur stdDeviation="8" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+                <rect width="520" height="390" fill="url(#bgGrad)" rx="16" />
+                <ellipse
+                  cx="80"
+                  cy="80"
+                  rx="140"
+                  ry="100"
+                  fill="rgba(124,111,255,0.12)"
+                  filter="url(#softglow)"
+                />
+                <ellipse
+                  cx="440"
+                  cy="320"
+                  rx="120"
+                  ry="90"
+                  fill="rgba(59,130,246,0.1)"
+                  filter="url(#softglow)"
+                />
+                <rect
+                  x="18"
+                  y="16"
+                  width="484"
+                  height="36"
+                  rx="10"
+                  fill="rgba(255,255,255,0.04)"
+                  stroke="rgba(255,255,255,0.08)"
+                  stroke-width="0.8"
+                />
+                <rect
+                  x="30"
+                  y="26"
+                  width="8"
+                  height="8"
+                  rx="2"
+                  fill="#7C6FFF"
+                />
+                <rect
+                  x="40"
+                  y="26"
+                  width="8"
+                  height="8"
+                  rx="2"
+                  fill="#A78BFA"
+                  opacity="0.6"
+                />
+                <rect
+                  x="30"
+                  y="36"
+                  width="8"
+                  height="8"
+                  rx="2"
+                  fill="#A78BFA"
+                  opacity="0.6"
+                />
+                <rect
+                  x="40"
+                  y="36"
+                  width="8"
+                  height="8"
+                  rx="2"
+                  fill="#7C6FFF"
+                />
+                <rect
+                  x="53"
+                  y="29"
+                  width="36"
+                  height="6"
+                  rx="3"
+                  fill="rgba(255,255,255,0.7)"
+                />
+                <rect
+                  x="168"
+                  y="30"
+                  width="28"
+                  height="5"
+                  rx="2.5"
+                  fill="rgba(255,255,255,0.25)"
+                />
+                <rect
+                  x="206"
+                  y="30"
+                  width="32"
+                  height="5"
+                  rx="2.5"
+                  fill="rgba(255,255,255,0.25)"
+                />
+                <rect
+                  x="248"
+                  y="30"
+                  width="28"
+                  height="5"
+                  rx="2.5"
+                  fill="rgba(255,255,255,0.25)"
+                />
+                <rect
+                  x="286"
+                  y="30"
+                  width="24"
+                  height="5"
+                  rx="2.5"
+                  fill="rgba(255,255,255,0.25)"
+                />
+                <rect
+                  x="462"
+                  y="25"
+                  width="28"
+                  height="16"
+                  rx="6"
+                  fill="url(#btnGrad)"
+                />
+                <rect
+                  x="466"
+                  y="30"
+                  width="20"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.9)"
+                />
+                <rect
+                  x="30"
+                  y="72"
+                  width="60"
+                  height="5"
+                  rx="2.5"
+                  fill="rgba(124,111,255,0.5)"
+                />
+                <rect
+                  x="30"
+                  y="84"
+                  width="180"
+                  height="13"
+                  rx="4"
+                  fill="rgba(255,255,255,0.9)"
+                />
+                <rect
+                  x="30"
+                  y="101"
+                  width="160"
+                  height="13"
+                  rx="4"
+                  fill="url(#heroGrad)"
+                  filter="url(#glow)"
+                />
+                <rect
+                  x="30"
+                  y="118"
+                  width="140"
+                  height="13"
+                  rx="4"
+                  fill="url(#heroGrad)"
+                  filter="url(#glow)"
+                  opacity="0.7"
+                />
+                <rect
+                  x="30"
+                  y="138"
+                  width="170"
+                  height="5"
+                  rx="2.5"
+                  fill="rgba(255,255,255,0.2)"
+                />
+                <rect
+                  x="30"
+                  y="147"
+                  width="150"
+                  height="5"
+                  rx="2.5"
+                  fill="rgba(255,255,255,0.15)"
+                />
+                <rect
+                  x="30"
+                  y="156"
+                  width="130"
+                  height="5"
+                  rx="2.5"
+                  fill="rgba(255,255,255,0.12)"
+                />
+                <rect
+                  x="30"
+                  y="172"
+                  width="72"
+                  height="20"
+                  rx="7"
+                  fill="url(#btnGrad)"
+                  filter="url(#glow)"
+                />
+                <rect
+                  x="36"
+                  y="178"
+                  width="60"
+                  height="5"
+                  rx="2.5"
+                  fill="rgba(255,255,255,0.95)"
+                />
+                <rect
+                  x="112"
+                  y="172"
+                  width="56"
+                  height="20"
+                  rx="7"
+                  fill="rgba(255,255,255,0.07)"
+                  stroke="rgba(255,255,255,0.15)"
+                  stroke-width="0.8"
+                />
+                <rect
+                  x="118"
+                  y="178"
+                  width="44"
+                  height="5"
+                  rx="2.5"
+                  fill="rgba(255,255,255,0.5)"
+                />
+                <rect
+                  x="30"
+                  y="200"
+                  width="90"
+                  height="24"
+                  rx="8"
+                  fill="rgba(255,255,255,0.04)"
+                  stroke="rgba(255,255,255,0.08)"
+                  stroke-width="0.8"
+                />
+                <rect
+                  x="38"
+                  y="206"
+                  width="6"
+                  height="6"
+                  rx="1.5"
+                  fill="#7C6FFF"
+                  opacity="0.8"
+                />
+                <rect
+                  x="48"
+                  y="207"
+                  width="50"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.6)"
+                />
+                <rect
+                  x="48"
+                  y="214"
+                  width="38"
+                  height="3"
+                  rx="1.5"
+                  fill="rgba(255,255,255,0.25)"
+                />
+                <rect
+                  x="130"
+                  y="200"
+                  width="90"
+                  height="24"
+                  rx="8"
+                  fill="rgba(255,255,255,0.04)"
+                  stroke="rgba(255,255,255,0.08)"
+                  stroke-width="0.8"
+                />
+                <rect
+                  x="138"
+                  y="206"
+                  width="6"
+                  height="6"
+                  rx="1.5"
+                  fill="#A78BFA"
+                  opacity="0.8"
+                />
+                <rect
+                  x="148"
+                  y="207"
+                  width="50"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.6)"
+                />
+                <rect
+                  x="148"
+                  y="214"
+                  width="38"
+                  height="3"
+                  rx="1.5"
+                  fill="rgba(255,255,255,0.25)"
+                />
+                <rect
+                  x="270"
+                  y="62"
+                  width="232"
+                  height="160"
+                  rx="14"
+                  fill="rgba(255,255,255,0.05)"
+                  stroke="rgba(255,255,255,0.12)"
+                  stroke-width="0.8"
+                />
+                <rect
+                  x="270"
+                  y="62"
+                  width="232"
+                  height="22"
+                  rx="14"
+                  fill="rgba(255,255,255,0.05)"
+                />
+                <rect
+                  x="270"
+                  y="72"
+                  width="232"
+                  height="12"
+                  fill="rgba(255,255,255,0.03)"
+                />
+                <circle cx="286" cy="73" r="4" fill="rgba(255,100,100,0.6)" />
+                <circle cx="298" cy="73" r="4" fill="rgba(255,200,50,0.6)" />
+                <circle cx="310" cy="73" r="4" fill="rgba(50,200,100,0.6)" />
+                <rect
+                  x="320"
+                  y="68"
+                  width="130"
+                  height="10"
+                  rx="5"
+                  fill="rgba(255,255,255,0.07)"
+                  stroke="rgba(255,255,255,0.08)"
+                  stroke-width="0.5"
+                />
+                <rect
+                  x="326"
+                  y="71"
+                  width="80"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.25)"
+                />
+                <rect
+                  x="272"
+                  y="84"
+                  width="228"
+                  height="70"
+                  fill="url(#imgGrad)"
+                  rx="0"
+                />
+                <rect
+                  x="284"
+                  y="94"
+                  width="100"
+                  height="7"
+                  rx="3"
+                  fill="rgba(255,255,255,0.8)"
+                />
+                <rect
+                  x="284"
+                  y="105"
+                  width="80"
+                  height="7"
+                  rx="3"
+                  fill="url(#heroGrad)"
+                  opacity="0.9"
+                />
+                <rect
+                  x="284"
+                  y="116"
+                  width="90"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.25)"
+                />
+                <rect
+                  x="284"
+                  y="123"
+                  width="70"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.18)"
+                />
+                <rect
+                  x="284"
+                  y="133"
+                  width="48"
+                  height="13"
+                  rx="5"
+                  fill="url(#btnGrad)"
+                />
+                <rect
+                  x="289"
+                  y="137"
+                  width="38"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.9)"
+                />
+                <rect
+                  x="380"
+                  y="90"
+                  width="106"
+                  height="58"
+                  rx="6"
+                  fill="rgba(124,111,255,0.2)"
+                />
+                <rect
+                  x="390"
+                  y="100"
+                  width="86"
+                  height="38"
+                  rx="4"
+                  fill="rgba(124,111,255,0.15)"
+                />
+                <rect
+                  x="410"
+                  y="110"
+                  width="46"
+                  height="26"
+                  rx="3"
+                  fill="rgba(255,255,255,0.06)"
+                />
+                <circle cx="420" cy="118" r="5" fill="rgba(124,111,255,0.5)" />
+                <polyline
+                  points="410,131 425,118 440,128 456,116"
+                  stroke="rgba(124,111,255,0.7)"
+                  stroke-width="1.5"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="272"
+                  y="157"
+                  width="68"
+                  height="32"
+                  rx="6"
+                  fill="rgba(255,255,255,0.04)"
+                  stroke="rgba(255,255,255,0.07)"
+                  stroke-width="0.5"
+                />
+                <rect
+                  x="278"
+                  y="163"
+                  width="20"
+                  height="4"
+                  rx="2"
+                  fill="rgba(124,111,255,0.7)"
+                />
+                <rect
+                  x="278"
+                  y="170"
+                  width="44"
+                  height="3"
+                  rx="1.5"
+                  fill="rgba(255,255,255,0.3)"
+                />
+                <rect
+                  x="278"
+                  y="176"
+                  width="36"
+                  height="3"
+                  rx="1.5"
+                  fill="rgba(255,255,255,0.2)"
+                />
+                <rect
+                  x="348"
+                  y="157"
+                  width="68"
+                  height="32"
+                  rx="6"
+                  fill="rgba(124,111,255,0.1)"
+                  stroke="rgba(124,111,255,0.25)"
+                  stroke-width="0.5"
+                />
+                <rect
+                  x="354"
+                  y="163"
+                  width="20"
+                  height="4"
+                  rx="2"
+                  fill="rgba(167,139,250,0.9)"
+                />
+                <rect
+                  x="354"
+                  y="170"
+                  width="44"
+                  height="3"
+                  rx="1.5"
+                  fill="rgba(255,255,255,0.3)"
+                />
+                <rect
+                  x="354"
+                  y="176"
+                  width="36"
+                  height="3"
+                  rx="1.5"
+                  fill="rgba(255,255,255,0.2)"
+                />
+                <rect
+                  x="424"
+                  y="157"
+                  width="68"
+                  height="32"
+                  rx="6"
+                  fill="rgba(255,255,255,0.04)"
+                  stroke="rgba(255,255,255,0.07)"
+                  stroke-width="0.5"
+                />
+                <rect
+                  x="430"
+                  y="163"
+                  width="20"
+                  height="4"
+                  rx="2"
+                  fill="rgba(59,130,246,0.7)"
+                />
+                <rect
+                  x="430"
+                  y="170"
+                  width="44"
+                  height="3"
+                  rx="1.5"
+                  fill="rgba(255,255,255,0.3)"
+                />
+                <rect
+                  x="430"
+                  y="176"
+                  width="36"
+                  height="3"
+                  rx="1.5"
+                  fill="rgba(255,255,255,0.2)"
+                />
+                <rect
+                  x="272"
+                  y="231"
+                  width="110"
+                  height="40"
+                  rx="10"
+                  fill="rgba(10,10,30,0.75)"
+                  stroke="rgba(255,255,255,0.12)"
+                  stroke-width="0.8"
+                />
+                <rect
+                  x="272"
+                  y="231"
+                  width="110"
+                  height="1"
+                  rx="0.5"
+                  fill="rgba(255,255,255,0.15)"
+                />
+                <circle cx="289" cy="251" r="5" fill="#22c55e" opacity="0.9" />
+                <rect
+                  x="300"
+                  y="244"
+                  width="60"
+                  height="5"
+                  rx="2.5"
+                  fill="rgba(255,255,255,0.8)"
+                />
+                <rect
+                  x="300"
+                  y="253"
+                  width="48"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.35)"
+                />
+                <rect
+                  x="392"
+                  y="231"
+                  width="110"
+                  height="40"
+                  rx="10"
+                  fill="rgba(124,111,255,0.1)"
+                  stroke="rgba(124,111,255,0.25)"
+                  stroke-width="0.8"
+                />
+                <rect
+                  x="392"
+                  y="231"
+                  width="110"
+                  height="1"
+                  rx="0.5"
+                  fill="rgba(167,139,250,0.3)"
+                />
+                <rect
+                  x="402"
+                  y="238"
+                  width="40"
+                  height="4"
+                  rx="2"
+                  fill="rgba(167,139,250,0.7)"
+                />
+                <rect
+                  x="402"
+                  y="245"
+                  width="60"
+                  height="8"
+                  rx="3"
+                  fill="rgba(124,111,255,0.8)"
+                />
+                <rect
+                  x="402"
+                  y="256"
+                  width="90"
+                  height="3"
+                  rx="1.5"
+                  fill="rgba(255,255,255,0.15)"
+                />
+                <polyline
+                  points="466,258 472,252 478,255 484,248 490,250 496,244"
+                  stroke="#7C6FFF"
+                  stroke-width="1.5"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <rect
+                  x="18"
+                  y="280"
+                  width="484"
+                  height="52"
+                  rx="12"
+                  fill="rgba(255,255,255,0.03)"
+                  stroke="rgba(255,255,255,0.07)"
+                  stroke-width="0.8"
+                />
+                <rect
+                  x="18"
+                  y="280"
+                  width="484"
+                  height="1"
+                  fill="rgba(255,255,255,0.1)"
+                />
+                <circle
+                  cx="40"
+                  cy="306"
+                  r="12"
+                  fill="url(#heroGrad)"
+                  opacity="0.9"
+                />
+                <rect
+                  x="58"
+                  y="296"
+                  width="80"
+                  height="5"
+                  rx="2.5"
+                  fill="rgba(255,255,255,0.7)"
+                />
+                <rect
+                  x="58"
+                  y="304"
+                  width="60"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.3)"
+                />
+                <text x="58" y="316" font-size="8" fill="#F59E0B" opacity="0.9">
+                  ★★★★★
+                </text>
+                <rect
+                  x="170"
+                  y="293"
+                  width="200"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.2)"
+                />
+                <rect
+                  x="170"
+                  y="301"
+                  width="180"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.15)"
+                />
+                <rect
+                  x="170"
+                  y="309"
+                  width="160"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.1)"
+                />
+                <text
+                  x="160"
+                  y="312"
+                  font-size="22"
+                  fill="rgba(124,111,255,0.4)"
+                  font-family="serif"
+                >
+                  "
+                </text>
+                <circle cx="460" cy="306" r="10" fill="rgba(59,130,246,0.6)" />
+                <circle cx="478" cy="306" r="10" fill="rgba(167,139,250,0.6)" />
+                <rect
+                  x="18"
+                  y="344"
+                  width="484"
+                  height="30"
+                  rx="10"
+                  fill="rgba(255,255,255,0.02)"
+                  stroke="rgba(255,255,255,0.06)"
+                  stroke-width="0.8"
+                />
+                <rect
+                  x="30"
+                  y="355"
+                  width="60"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.2)"
+                />
+                <rect
+                  x="110"
+                  y="355"
+                  width="40"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.12)"
+                />
+                <rect
+                  x="160"
+                  y="355"
+                  width="40"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.12)"
+                />
+                <rect
+                  x="210"
+                  y="355"
+                  width="40"
+                  height="4"
+                  rx="2"
+                  fill="rgba(255,255,255,0.12)"
+                />
+                <rect
+                  x="440"
+                  y="353"
+                  width="8"
+                  height="8"
+                  rx="2"
+                  fill="rgba(255,255,255,0.15)"
+                />
+                <rect
+                  x="453"
+                  y="353"
+                  width="8"
+                  height="8"
+                  rx="2"
+                  fill="rgba(255,255,255,0.15)"
+                />
+                <rect
+                  x="466"
+                  y="353"
+                  width="8"
+                  height="8"
+                  rx="2"
+                  fill="rgba(255,255,255,0.15)"
+                />
+                <circle
+                  cx="252"
+                  cy="120"
+                  r="2.5"
+                  fill="rgba(124,111,255,0.5)"
+                />
+                <circle
+                  cx="258"
+                  cy="140"
+                  r="1.5"
+                  fill="rgba(167,139,250,0.4)"
+                />
+                <circle cx="246" cy="155" r="2" fill="rgba(59,130,246,0.4)" />
+              </svg>
+              <div class="case-pill"><span>▶ Live Preview</span></div>
+            </div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-dot"></div>
+            <div class="stat-text">
+              <p>20+ completed projects</p>
+              <span>And counting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     MARQUEE
+============================================================ -->
+    <div class="marquee-section">
+      <div class="marquee-track">
+        <span>Startups</span><span class="m-dot">·</span> <span>Scale-ups</span
+        ><span class="m-dot">·</span> <span>Founders</span
+        ><span class="m-dot">·</span> <span>Global Teams</span
+        ><span class="m-dot">·</span> <span>Creative Brands</span
+        ><span class="m-dot">·</span> <span>Startups</span
+        ><span class="m-dot">·</span> <span>Scale-ups</span
+        ><span class="m-dot">·</span> <span>Founders</span
+        ><span class="m-dot">·</span> <span>Global Teams</span
+        ><span class="m-dot">·</span> <span>Creative Brands</span
+        ><span class="m-dot">·</span> <span>Startups</span
+        ><span class="m-dot">·</span> <span>Scale-ups</span
+        ><span class="m-dot">·</span> <span>Founders</span
+        ><span class="m-dot">·</span> <span>Global Teams</span
+        ><span class="m-dot">·</span> <span>Creative Brands</span
+        ><span class="m-dot">·</span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+     SERVICES
+============================================================ -->
+    <section class="section" id="services">
+      <div class="section-inner">
+        <p class="section-label">Services</p>
+        <h2 class="section-title">Everything your brand needs to grow</h2>
+        <p class="section-sub">
+          From strategy to execution, we help businesses build strong digital
+          products and meaningful customer experiences.
+        </p>
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-icon">
+              <svg
+                width="22"
+                height="22"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="var(--brand)"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+            </div>
+            <h3>Discovery &amp; Planning</h3>
+            <p>
+              We understand your goals, audience and challenges to craft a
+              clear, actionable strategy that sets every project up for success
+              from the start.
+            </p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">
+              <svg
+                width="22"
+                height="22"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="var(--brand)"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3>Design &amp; Development</h3>
+            <p>
+              High-quality UI/UX design and scalable development focused on
+              performance, usability, and stunning visuals that drive
+              conversions.
+            </p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">
+              <svg
+                width="22"
+                height="22"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="var(--brand)"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+            </div>
+            <h3>Launch &amp; Growth</h3>
+            <p>
+              We launch, optimize and continuously improve your digital product
+              to drive measurable, sustainable long-term business growth.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     PRICING
+============================================================ -->
+    <section class="pricing-section" id="pricing">
+      <div class="section-inner">
+        <p class="section-label">Pricing</p>
+        <h2 class="section-title">Simple, transparent pricing</h2>
+        <p class="section-sub">
+          Flexible agency packages designed to fit startups, growing teams and
+          established brands.
+        </p>
+        <div class="pricing-grid">
+          <div class="pricing-card reveal">
+            <div class="plan-name">Starter</div>
+            <div class="plan-price">$499</div>
+            <span class="plan-cycle">/ One-time</span>
+            <div class="plan-desc">Best for early-stage startups.</div>
+            <ul class="plan-features">
+              <li>
+                <span class="check">✓</span> Project discovery &amp; planning
+              </li>
+              <li><span class="check">✓</span> UI/UX design</li>
+              <li><span class="check">✓</span> Basic website development</li>
+              <li><span class="check">✓</span> 1 revision round</li>
+              <li><span class="check">✓</span> Email support</li>
+            </ul>
+            <button class="btn-plan">Get started</button>
+          </div>
+          <div class="pricing-card popular reveal">
+            <div class="popular-badge">Most popular</div>
+            <div class="plan-name">Growth</div>
+            <div class="plan-price">$1,499</div>
+            <span class="plan-cycle">/ Monthly</span>
+            <div class="plan-desc">Growing teams and businesses.</div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> Everything in Starter</li>
+              <li><span class="check">✓</span> Advanced UI/UX design</li>
+              <li><span class="check">✓</span> Custom development</li>
+              <li><span class="check">✓</span> Performance optimization</li>
+              <li><span class="check">✓</span> Priority support</li>
+            </ul>
+            <button class="btn-plan filled">Get started</button>
+          </div>
+          <div class="pricing-card reveal">
+            <div class="plan-name">Scale</div>
+            <div class="plan-price">$3,999</div>
+            <span class="plan-cycle">/ Custom</span>
+            <div class="plan-desc">For brands ready to scale fast.</div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> Everything in Growth</li>
+              <li><span class="check">✓</span> Dedicated project manager</li>
+              <li><span class="check">✓</span> Ongoing optimization</li>
+              <li>
+                <span class="check">✓</span> Marketing &amp; growth support
+              </li>
+              <li><span class="check">✓</span> Chat + Email support</li>
+            </ul>
+            <button class="btn-plan">Get started</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     FAQ
+============================================================ -->
+    <section class="section" id="faq">
+      <div class="section-inner">
+        <p class="section-label">FAQ</p>
+        <h2 class="section-title">Frequently asked questions</h2>
+        <p class="section-sub">
+          Everything you need to know about working with our agency. If you have
+          more questions, feel free to reach out.
+        </p>
+        <div class="faq-list">
+          <div class="faq-item reveal" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              What services does your agency provide?
+              <span class="faq-chevron">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                We provide end-to-end digital agency services including
+                strategy, UI/UX design, web and product development, and growth
+                marketing — everything your brand needs to succeed online.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item reveal" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              Do you work with startups or only large companies?
+              <span class="faq-chevron">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                We work with businesses of all sizes — from early-stage startups
+                looking to build their first product to established brands
+                looking to scale and optimize their digital presence.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item reveal" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              How long does a typical project take?
+              <span class="faq-chevron">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Project timelines vary based on scope and complexity. A typical
+                website project takes 4–8 weeks, while larger product builds can
+                take 3–6 months. We'll provide a clear timeline during our
+                discovery phase.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item reveal" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              Do you offer ongoing support after launch?
+              <span class="faq-chevron">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes! We offer ongoing retainer packages for clients who need
+                continuous support, optimization, and growth services after
+                their initial project launches.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     CTA
+============================================================ -->
+    <section class="cta-section">
+      <div class="cta-box reveal">
+        <h2>Ready to grow your brand?</h2>
+        <p>
+          Partner with our agency to design, build and scale digital products
+          that deliver real business results.
+        </p>
+        <a href="#services" class="btn-cta">Start your project &nbsp;→</a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     FOOTER
+============================================================ -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div>
+            <a href="#hero" class="logo" style="color: var(--text2)">
+              <div class="logo-icon">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <rect
+                    x="2"
+                    y="2"
+                    width="5"
+                    height="5"
+                    rx="1.2"
+                    fill="white"
+                  />
+                  <rect
+                    x="9"
+                    y="2"
+                    width="5"
+                    height="5"
+                    rx="1.2"
+                    fill="white"
+                    opacity="0.6"
+                  />
+                  <rect
+                    x="2"
+                    y="9"
+                    width="5"
+                    height="5"
+                    rx="1.2"
+                    fill="white"
+                    opacity="0.6"
+                  />
+                  <rect
+                    x="9"
+                    y="9"
+                    width="5"
+                    height="5"
+                    rx="1.2"
+                    fill="white"
+                  />
+                </svg>
+              </div>
+              Pixel.io
+            </a>
+            <p class="footer-brand-desc">
+              We are a digital agency focused on strategy, design and
+              development – helping brands build meaningful digital experiences
+              and grow sustainably.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h5>Company</h5>
+            <a href="#hero">Home</a>
+            <a href="#services">Services</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div class="footer-col">
+            <h5>Legal</h5>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+          </div>
+          <div class="footer-col">
+            <h5>Connect</h5>
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">GitHub</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Pixel.io – All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================================
+     JS
+============================================================ -->
+    <script>
+      /* Theme toggle
+         - Default is dark mode (set on <html data-theme="dark">)
+         - If user previously saved a preference, apply it
+         - Dark mode shows SUN icon → click to go light
+         - Light mode shows MOON icon → click to go dark
+      */
+      const html = document.documentElement;
+      const themeBtn = document.getElementById("themeToggle");
+
+      // Apply saved preference on load (default stays dark if nothing saved)
+      const saved = localStorage.getItem("pixelio-theme");
+      if (saved) html.setAttribute("data-theme", saved);
+
+      themeBtn.addEventListener("click", () => {
+        const current = html.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme", next);
+        localStorage.setItem("pixelio-theme", next);
+      });
+
+      /* Hamburger */
+      const ham = document.getElementById("hamburger");
+      const mob = document.getElementById("mobileMenu");
+      ham.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = mob.classList.toggle("open");
+        ham.classList.toggle("open", open);
+        document.body.style.overflow = open ? "hidden" : "";
+      });
+      function closeMob() {
+        mob.classList.remove("open");
+        ham.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document.addEventListener("click", (e) => {
+        if (!ham.contains(e.target) && !mob.contains(e.target)) closeMob();
+      });
+
+      /* Scroll reveal */
+      const revObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const siblings = [...entry.target.parentElement.children].filter(
+              (c) => c.classList.contains("reveal"),
+            );
+            const idx = siblings.indexOf(entry.target);
+            setTimeout(() => entry.target.classList.add("visible"), idx * 100);
+            revObs.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => revObs.observe(el));
+
+      /* Active nav */
+      const navLinks = document.querySelectorAll(".nav-link");
+      const navObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navLinks.forEach((l) => l.classList.remove("active"));
+              const a = document.querySelector(
+                `.nav-link[href="#${entry.target.id}"]`,
+              );
+              if (a) a.classList.add("active");
+            }
+          });
+        },
+        { threshold: 0.45 },
+      );
+      document
+        .querySelectorAll("section[id]")
+        .forEach((s) => navObs.observe(s));
+
+      /* FAQ */
+      function toggleFaq(el) {
+        document.querySelectorAll(".faq-item.open").forEach((i) => {
+          if (i !== el) {
+            i.classList.remove("open");
+            i.querySelector(".faq-chevron").textContent = "+";
+          }
+        });
+        const isOpen = el.classList.toggle("open");
+        el.querySelector(".faq-chevron").textContent = isOpen ? "−" : "+";
+      }
+    </script>
+  </body>
+</html>
